@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Alfamart</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        #map {
+            width: 100%;
+            height: 100vh;
+        }
+
+        .title {
+            position: absolute;
+            top: 10px;
+            left: 50px;
+            z-index: 1000;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+<div class="title">
+    <h3>Peta Lokasi Alfamart</h3>
+    <p>Total Titik: 44</p>
+</div>
+
+<div id="map"></div>
+
+<script>
+    const map = L.map('map').setView([1.47, 124.83], 13);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    const geojsonData = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8311552002304, 1.469443299790441]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8301037995386, 1.465168600027711]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8347125001857, 1.469022299745066]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8379258998419, 1.469160899994829]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8351203998464, 1.480637299648245]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8369527241941, 1.474771026186417]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8367130272459, 1.479487281190842]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8347390000884, 1.478258899860703]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8444720481442, 1.473556203761904]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8335925004455, 1.478405399923438]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8392395129599, 1.484370943704537]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8348779995991, 1.463179500148761]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8243414970732, 1.457552087654239]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8404347951509, 1.466270471584104]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8356957002493, 1.479366000233152]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.837662000583, 1.46088909999492]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8527440001334, 1.480746900109283]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8207911000909, 1.458812699920593]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8350642556857, 1.485616414105634]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8477824966361, 1.484107545469954]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8483709997269, 1.485105499954687]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8455682865129, 1.487377687797517]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8471828672568, 1.464962663813923]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.82860799996, 1.453464699911591]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8513743001548, 1.48072690003144]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8506508004423, 1.487104199975666]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8426768999883, 1.489722099953611]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8377243880537, 1.457435872679079]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.840444499466, 1.489037799998678]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.845041385859, 1.460869683850363]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.840261099509, 1.453548399943544]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8438892378357, 1.455441167777996]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.824547100323, 1.45234290004314]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.813405900027, 1.456663800269729]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8218404999159, 1.454520799241929]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8200823760063, 1.453899010151226]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.81944790013, 1.447819899822997]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.808745700252, 1.456576799981404]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8409415999711, 1.492715499948285]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8551374998382, 1.487100499972597]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8529302997721, 1.461505500012608]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8352837998755, 1.446176700060903]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8502838474831, 1.49136334269841]}}, {"type": "Feature", "properties": {"name": "Untitled Placemark"}, "geometry": {"type": "Point", "coordinates": [124.8033710879626, 1.458956560718971]}}]};
+
+    const geoLayer = L.geoJSON(geojsonData, {
+        onEachFeature: function(feature, layer) {
+            if (feature.properties && feature.properties.name) {
+                layer.bindPopup(
+                    "<b>" + feature.properties.name + "</b><br>" +
+                    "Lat: " + feature.geometry.coordinates[1] + "<br>" +
+                    "Lon: " + feature.geometry.coordinates[0]
+                );
+            }
+        }
+    }).addTo(map);
+
+    map.fitBounds(geoLayer.getBounds());
+</script>
+
+</body>
+</html>
